@@ -94,6 +94,9 @@ contextBridge.exposeInMainWorld('petAPI', {
   copyText(text) {
     ipcRenderer.send('pet:copy-text', String(text ?? ''));
   },
+  readClipboardText() {
+    return ipcRenderer.invoke('pet:read-clipboard-text');
+  },
   openRadialMenu() {
     ipcRenderer.send('pet:radial-open');
   },

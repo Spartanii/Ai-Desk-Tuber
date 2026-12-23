@@ -2046,6 +2046,15 @@ function setupIpc() {
     }
   });
 
+  ipcMain.handle('pet:read-clipboard-text', (event) => {
+    if (isQuitting || !isPetSender(event)) return '';
+    try {
+      return clipboard.readText();
+    } catch {
+      return '';
+    }
+  });
+
   ipcMain.on('pet:capture-screen-to-clipboard', (event) => {
     if (isQuitting || !isPetSender(event)) return;
     if (process.platform === 'win32') {

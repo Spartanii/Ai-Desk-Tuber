@@ -1962,6 +1962,14 @@ export function PetApp() {
         }}
         onPatchQuota={(patch: AiQuotaPatch) => window.petAPI?.patchAiQuota?.(patch)}
         onSetDeepSeekConfig={(cfg: AiDeepSeekConfig) => window.petAPI?.setDeepSeekConfig?.(cfg)}
+        onPasteDeepSeekKey={async () => {
+          try {
+            const text = await window.petAPI?.readClipboardText?.();
+            return typeof text === 'string' ? text : '';
+          } catch {
+            return '';
+          }
+        }}
         onCaptureScreen={() => {
           window.petAPI?.captureScreenToClipboard?.();
           showPetToast('已启动截图（松手自动复制到剪贴板）');

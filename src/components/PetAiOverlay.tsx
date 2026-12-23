@@ -10,6 +10,7 @@ import {
 } from '../types/aiMonitor';
 
 import type { PetNetworkDiagnosticReport } from '../types/petBridge';
+import { parsePastedApiKey } from '../utils/apiKeyPaste';
 
 export interface PetInteractionBubble {
   text: string;
@@ -31,6 +32,7 @@ interface PetAiOverlayProps {
   onCopyNetworkReport?: () => void;
   onPatchQuota: (patch: AiQuotaPatch) => void;
   onSetDeepSeekConfig?: (config: AiDeepSeekConfig) => void;
+  onPasteDeepSeekKey?: () => Promise<string>;
   onCaptureScreen: () => void;
   onToggleAlwaysOnTop: () => void;
   onToggleCharacterVisible: () => void;
@@ -106,6 +108,7 @@ interface PotionBottleProps {
   onToggleExpand: () => void;
   onPatchQuota: (patch: AiQuotaPatch) => void;
   onSetDeepSeekConfig?: (config: AiDeepSeekConfig) => void;
+  onPasteDeepSeekKey?: () => Promise<string>;
   registerInteractiveEl: (key: string, el: HTMLElement | null) => void;
 }
 
@@ -123,12 +126,14 @@ function PotionBottle({
   onToggleExpand,
   onPatchQuota,
   onSetDeepSeekConfig,
+  onPasteDeepSeekKey,
   registerInteractiveEl,
 }: PotionBottleProps) {
   const [fiveInput, setFiveInput] = useState('');
   const [weekInput, setWeekInput] = useState('');
   const [showDsConfig, setShowDsConfig] = useState(false);
   const [dsKeyInput, setDsKeyInput] = useState('');
+  const [pasteHint, setPasteHint] = useState('');
   const [dsBudgetInput, setDsBudgetInput] = useState(() => String(deepseekBudgetCny || 50));
   const uid = useId().replace(/:/g, '');
   const clipId = `bottle-clip-${uid}`;
@@ -147,6 +152,23 @@ function PotionBottle({
   const ringR = 23.5;
   const ringC = 2 * Math.PI * ringR;
   const ringDash = (weekPct / 100) * ringC;
+
+  const handlePasteApiKey = async () => {
+    if (!onPasteDeepSeekKey) return;
+    let raw = '';
+    try {
+      raw = await onPasteDeepSeekKey();
+    } catch {
+      raw = '';
+    }
+    const parsed = parsePastedApiKey(raw);
+    if (!parsed.ok) {
+      setPasteHint(parsed.message);
+      return;
+    }
+    setDsKeyInput(parsed.value);
+    setPasteHint('已从剪贴板读取，点击「保存」生效');
+  };
 
   return (
     <div
@@ -516,7 +538,11 @@ function PotionBottle({
             <div className="mt-2 pt-1.5 border-t border-white/10">
               <button
                 type="button"
-                onClick={() => setShowDsConfig((v) => !v)}
+                onClick={() => {
+                  setShowDsConfig((v) => !v);
+                  setDsKeyInput('');
+                  setPasteHint('');
+                }}
                 className="w-full text-left text-[10px] text-sky-300 hover:text-sky-200 cursor-pointer"
               >
                 {showDsConfig
@@ -529,13 +555,36 @@ function PotionBottle({
               </button>
               {showDsConfig && (
                 <div className="mt-1.5 space-y-1">
-                  <input
-                    type="password"
-                    placeholder="sk-..."
-                    value={dsKeyInput}
-                    onChange={(e) => setDsKeyInput(e.target.value)}
-                    className="w-full rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white outline-none"
-                  />
+                  <div className="flex gap-1 items-center">
+                    <input
+                      type="password"
+                      readOnly
+                      tabIndex={-1}
+                      autoComplete="off"
+                      spellCheck={false}
+                      aria-label="DeepSeek API Key（使用右侧粘贴按钮）"
+                      placeholder="sk-...（先复制，再点粘贴）"
+                      value={dsKeyInput}
+                      className="min-w-0 flex-1 rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void handlePasteApiKey()}
+                      title="桌宠是不抢焦点的窗口，无法直接 Ctrl+V；点击此按钮读取剪贴板中的 API Key"
+                      className="shrink-0 rounded bg-emerald-500/65 hover:bg-emerald-500 px-2 py-0.5 text-[10px] text-white cursor-pointer"
+                    >
+                      粘贴
+                    </button>
+                  </div>
+                  {pasteHint && (
+                    <p
+                      className={`text-[9px] leading-snug ${
+                        pasteHint.startsWith('已') ? 'text-emerald-300' : 'text-amber-200'
+                      }`}
+                    >
+                      {pasteHint}
+                    </p>
+                  )}
                   <div className="flex gap-1 items-center">
                     <span className="text-[10px] text-slate-300 shrink-0">满水预算¥</span>
                     <input
@@ -553,6 +602,7 @@ function PotionBottle({
                           budgetCny: Math.max(1, Number(dsBudgetInput) || 50),
                         });
                         setDsKeyInput('');
+                        setPasteHint('');
                         setShowDsConfig(false);
                       }}
                       className="flex-1 rounded bg-sky-500/70 hover:bg-sky-500 py-0.5 text-[10px] text-white cursor-pointer"
@@ -569,6 +619,7 @@ function PotionBottle({
                           budgetCny: Math.max(1, Number(dsBudgetInput) || 50),
                         });
                         setDsKeyInput('');
+                        setPasteHint('');
                         setShowDsConfig(false);
                       }}
                       className="w-full rounded border border-rose-300/35 bg-rose-500/20 hover:bg-rose-500/35 py-0.5 text-[10px] text-rose-200 cursor-pointer"
@@ -989,6 +1040,7 @@ export function PetAiOverlay({
   onCopyNetworkReport,
   onPatchQuota,
   onSetDeepSeekConfig,
+  onPasteDeepSeekKey,
   onCaptureScreen,
   onToggleAlwaysOnTop,
   onToggleCharacterVisible,
@@ -1282,6 +1334,7 @@ export function PetAiOverlay({
                 }
                 onPatchQuota={onPatchQuota}
                 onSetDeepSeekConfig={onSetDeepSeekConfig}
+                onPasteDeepSeekKey={onPasteDeepSeekKey}
                 registerInteractiveEl={registerInteractiveEl}
               />
             ))}

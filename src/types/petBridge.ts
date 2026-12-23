@@ -195,6 +195,7 @@ export interface PetElectronAPI {
   setCharacterVisible?: (visible: boolean) => void;
   runNetworkCheck?: () => Promise<PetNetworkDiagnosticReport | null>;
   copyText?: (text: string) => void;
+  readClipboardText?: () => Promise<string>;
   openRadialMenu?: () => void;
   notifyRadialRmbUp?: () => void;
   notifyRadialReady?: () => void;
