@@ -1,0 +1,60 @@
+name: PR must link an issue
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  require-issue:
+    name: PR must link an issue
+    runs-on: ubuntu-latest
+    if: github.actor != 'dependabot[bot]'
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const text = `${pr.title}\n${pr.body || ''}`;
+            const matches = [...text.matchAll(
+              /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#(\d+)/gi
+            )];
+            const numbers = [...new Set(matches.map((m) => Number(m[1])))];
+
+            if (numbers.length === 0) {
+              core.setFailed(
+                'Every PR must reference an Issue with Fixes #N / Closes #N / Resolves #N. Open an issue first. 每个 PR 必须先有 Issue，并用 Fixes #编号 关联。'
+              );
+              return;
+            }
+
+            const failures = [];
+            for (const n of numbers) {
+              try {
+                const { data: issue } = await github.rest.issues.get({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: n,
+                });
+                if (issue.pull_request) {
+                  failures.push(`#${n} is a pull request, not an Issue`);
+                }
+              } catch (err) {
+                failures.push(`#${n} was not found in this repository (${err.status || err.message})`);
+              }
+            }
+
+            if (failures.length) {
+              core.setFailed(failures.join('\n'));
+              return;
+            }
+
+            core.info(`Linked issue(s): ${numbers.map((n) => '#' + n).join(', ')}`);

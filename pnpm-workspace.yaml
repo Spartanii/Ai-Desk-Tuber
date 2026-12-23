@@ -1,0 +1,7 @@
+allowBuilds:
+  electron: true
+  esbuild: true
+  koffi: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - banana-live2d-player@0.18.0

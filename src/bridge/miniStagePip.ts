@@ -1,0 +1,314 @@
+export type MiniStageBackground = 'stage' | 'theme' | 'dark' | 'chroma';
+
+export interface MiniStageCustomBackgroundInput {
+  backgroundStyle: string;
+  backgroundImageUrl?: string | null;
+  md3Color?: string | null;
+  stageThemeImageUrl?: string | null;
+  stageThemeCss?: string | null;
+  /** Base URL used to resolve relative image paths for about:blank Document PiP windows. */
+  baseUrl?: string;
+}
+
+export interface MiniStageCustomBackground {
+  key: string;
+  style: Record<string, string>;
+}
+
+export interface MiniStageWindowOptions {
+  width?: number;
+  height?: number;
+  title?: string;
+  theme?: 'light' | 'dark';
+  lang?: string;
+}
+
+export interface MiniStageVisibilityInput {
+  petBridgeAvailable: boolean;
+  petBridgeChecked: boolean;
+  isMobile: boolean;
+  pipSupported: boolean;
+}
+
+export const DEFAULT_MINI_STAGE_WIDTH = 340;
+export const DEFAULT_MINI_STAGE_HEIGHT = 460;
+export const MINI_STAGE_MIN_ZOOM = 0.6;
+export const MINI_STAGE_MAX_ZOOM = 2.4;
+export const MINI_STAGE_DEFAULT_ZOOM = 0.96;
+export const MINI_STAGE_DEFAULT_PAN_X = 0;
+export const MINI_STAGE_DEFAULT_PAN_Y = -0.04;
+
+const BG_ORDER: readonly MiniStageBackground[] = ['theme', 'dark', 'chroma'];
+const BG_ORDER_WITH_STAGE: readonly MiniStageBackground[] = ['stage', 'theme', 'dark', 'chroma'];
+
+const SAFE_BG_PROTOCOLS = new Set(['http:', 'https:', 'blob:', 'data:']);
+
+function resolveSafeBackgroundUrl(rawUrl: string, baseUrl?: string): string | null {
+  const trimmed = rawUrl.trim();
+  if (!trimmed || /[\r\n]/.test(trimmed)) return null;
+  try {
+    const resolved = baseUrl ? new URL(trimmed, baseUrl) : new URL(trimmed);
+    if (!SAFE_BG_PROTOCOLS.has(resolved.protocol)) return null;
+    return resolved.href;
+  } catch {
+    return null;
+  }
+}
+
+function buildImageBgStyle(resolvedUrl: string): Record<string, string> {
+  const escaped = resolvedUrl.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  return {
+    backgroundColor: '#10141c',
+    backgroundImage: `url("${escaped}")`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  };
+}
+
+export function buildMiniStageCustomBackground(
+  input: MiniStageCustomBackgroundInput
+): MiniStageCustomBackground | null {
+  const baseUrl =
+    input.baseUrl ?? (typeof window !== 'undefined' ? window.location.href : undefined);
+
+  if (input.backgroundStyle === 'md3' && input.md3Color) {
+    return {
+      key: `md3:${input.md3Color}`,
+      style: { background: input.md3Color },
+    };
+  }
+  if (input.stageThemeImageUrl) {
+    const resolved = resolveSafeBackgroundUrl(input.stageThemeImageUrl, baseUrl);
+    if (resolved) {
+      return {
+        key: `theme-img:${resolved}`,
+        style: buildImageBgStyle(resolved),
+      };
+    }
+  }
+  if (input.stageThemeCss) {
+    return {
+      key: `theme-css:${input.stageThemeCss}`,
+      style: { background: input.stageThemeCss },
+    };
+  }
+  if (input.backgroundStyle === 'image' && input.backgroundImageUrl) {
+    const resolved = resolveSafeBackgroundUrl(input.backgroundImageUrl, baseUrl);
+    if (resolved) {
+      return {
+        key: `image:${resolved}`,
+        style: buildImageBgStyle(resolved),
+      };
+    }
+  }
+  return null;
+}
+
+export function resolveMiniStageBackground(
+  current: MiniStageBackground,
+  hasStageBackground: boolean
+): MiniStageBackground {
+  if (current === 'stage' && !hasStageBackground) {
+    return 'theme';
+  }
+  return current;
+}
+
+export function isDocumentPipSupported(targetWindow?: Pick<Window, 'documentPictureInPicture'> | null): boolean {
+  const win = targetWindow === undefined ? (typeof window !== 'undefined' ? window : null) : targetWindow;
+  if (!win) return false;
+  return (
+    'documentPictureInPicture' in win &&
+    typeof win.documentPictureInPicture?.requestWindow === 'function'
+  );
+}
+
+export function shouldShowMiniStageButton(input: MiniStageVisibilityInput): boolean {
+  return input.petBridgeChecked && !input.petBridgeAvailable && !input.isMobile && input.pipSupported;
+}
+
+export function cycleMiniStageBackground(
+  current: MiniStageBackground,
+  hasStageBackground = false
+): MiniStageBackground {
+  const order = hasStageBackground ? BG_ORDER_WITH_STAGE : BG_ORDER;
+  const effective = resolveMiniStageBackground(current, hasStageBackground);
+  const idx = order.indexOf(effective);
+  return order[(idx + 1) % order.length];
+}
+
+export function clampMiniStageZoom(zoom: number): number {
+  if (!Number.isFinite(zoom)) return MINI_STAGE_DEFAULT_ZOOM;
+  return Math.max(MINI_STAGE_MIN_ZOOM, Math.min(MINI_STAGE_MAX_ZOOM, zoom));
+}
+
+export function clampMiniStagePan(pan: number): number {
+  if (!Number.isFinite(pan)) return 0;
+  return Math.max(-0.8, Math.min(0.8, pan));
+}
+
+export interface StyleSyncSourceDocument {
+  head?: {
+    querySelectorAll?: (selector: string) => Iterable<StyleSourceNode>;
+  } | null;
+}
+
+export interface StyleSourceNode {
+  tagName: string;
+  rel?: string;
+  href?: string;
+  media?: string;
+  crossOrigin?: string | null;
+  textContent?: string | null;
+  sheet?: { cssRules: ArrayLike<{ cssText: string }> } | null;
+}
+
+export interface StyleSyncTargetElement {
+  textContent: string | null;
+  rel?: string;
+  href?: string;
+  media?: string;
+  crossOrigin?: string | null;
+}
+
+export interface StyleSyncTargetDocument<TNode extends StyleSyncTargetElement = StyleSyncTargetElement> {
+  head?: {
+    appendChild: (node: TNode) => unknown;
+  } | null;
+  createElement: (tagName: 'style' | 'link') => TNode;
+}
+
+/**
+ * Copies <style> and <link rel="stylesheet"> elements from the opener document
+ * into the Document PiP window so Tailwind CSS and theme tokens render identically.
+ */
+export function syncDocumentStyles<TNode extends StyleSyncTargetElement>(
+  sourceDoc: StyleSyncSourceDocument,
+  targetDoc: StyleSyncTargetDocument<TNode>
+): number {
+  if (!sourceDoc.head?.querySelectorAll || !targetDoc.head) return 0;
+  let copied = 0;
+  const nodes = sourceDoc.head.querySelectorAll('style, link[rel="stylesheet"]');
+  for (const node of nodes) {
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'style') {
+      const styleEl = targetDoc.createElement('style');
+      styleEl.textContent = node.textContent ?? '';
+      targetDoc.head.appendChild(styleEl);
+      copied++;
+    } else if (tag === 'link' && node.href) {
+      // A second request for a stylesheet in an about:blank PiP window can stall or be
+      // cancelled. Reuse the opener's loaded rules. Cross-origin sheets still need a link.
+      let css = '';
+      try {
+        if (node.sheet) css = Array.from(node.sheet.cssRules, (rule) => rule.cssText).join('\n');
+      } catch {
+        // Access to a cross-origin CSSOM is restricted.
+      }
+      if (css) {
+        const style = targetDoc.createElement('style');
+        if (node.media) style.media = node.media;
+        style.textContent = css;
+        targetDoc.head.appendChild(style);
+        copied++;
+        continue;
+      }
+      const linkEl = targetDoc.createElement('link');
+      linkEl.rel = 'stylesheet';
+      linkEl.href = node.href;
+      if (node.media) linkEl.media = node.media;
+      if (node.crossOrigin) linkEl.crossOrigin = node.crossOrigin;
+      targetDoc.head.appendChild(linkEl);
+      copied++;
+    }
+  }
+  return copied;
+}
+
+export function syncMiniStageTheme(
+  pipWindow: Pick<Window, 'document'> | null,
+  theme: 'light' | 'dark',
+  lang?: string
+): void {
+  if (!pipWindow?.document?.documentElement) return;
+  pipWindow.document.documentElement.setAttribute('data-theme', theme);
+  if (lang) {
+    pipWindow.document.documentElement.lang = lang;
+  }
+}
+
+export async function openMiniStageWindow(options: MiniStageWindowOptions = {}): Promise<Window> {
+  if (!isDocumentPipSupported(window) || !window.documentPictureInPicture) {
+    throw new Error('Document Picture-in-Picture is not supported in this browser.');
+  }
+
+  const width = options.width ?? DEFAULT_MINI_STAGE_WIDTH;
+  const height = options.height ?? DEFAULT_MINI_STAGE_HEIGHT;
+  const pipWindow = await window.documentPictureInPicture.requestWindow({
+    width,
+    height,
+  });
+
+  try {
+    syncDocumentStyles(document, pipWindow.document);
+    syncMiniStageTheme(pipWindow, options.theme ?? 'light', options.lang ?? document.documentElement.lang);
+
+    pipWindow.document.title = options.title ?? document.title;
+    pipWindow.document.documentElement.style.margin = '0';
+    pipWindow.document.documentElement.style.padding = '0';
+    pipWindow.document.documentElement.style.width = '100%';
+    pipWindow.document.documentElement.style.height = '100%';
+    pipWindow.document.documentElement.style.overflow = 'hidden';
+
+    pipWindow.document.body.style.margin = '0';
+    pipWindow.document.body.style.padding = '0';
+    pipWindow.document.body.style.width = '100%';
+    pipWindow.document.body.style.height = '100%';
+    pipWindow.document.body.style.overflow = 'hidden';
+  } catch (err) {
+    closeMiniStageWindow(pipWindow);
+    throw err;
+  }
+
+  return pipWindow;
+}
+
+export function closeMiniStageWindow(pipWindow: Pick<Window, 'closed' | 'close'> | null): void {
+  if (!pipWindow || pipWindow.closed) return;
+  try {
+    pipWindow.close();
+  } catch {
+    // Ignore close errors if browser already tore down the PiP window.
+  }
+}
+
+export type MiniStageRetryTarget = 'rig' | 'renderer';
+
+/**
+ * Decides whether a PiP retry should only reload the rig on the healthy WebGL
+ * renderer or recreate the WebGL renderer itself (when initialization failed).
+ */
+export function resolveMiniStageRetryTarget(hasRenderer: boolean): MiniStageRetryTarget {
+  return hasRenderer ? 'rig' : 'renderer';
+}
+
+export interface MiniStagePartSyncInput {
+  hasRenderer: boolean;
+  rigLoading: boolean;
+  loadedManifest: unknown;
+  activeManifest: unknown;
+}
+
+/**
+ * Ensures real-time part visibility/opacity updates are only pushed to the PiP
+ * renderer once the active manifest has finished loading.
+ */
+export function canSyncMiniStagePartStates(input: MiniStagePartSyncInput): boolean {
+  return (
+    input.hasRenderer &&
+    !input.rigLoading &&
+    input.activeManifest != null &&
+    input.loadedManifest === input.activeManifest
+  );
+}

@@ -1,0 +1,242 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+
+jobs:
+  packs:
+    name: Character pack integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Classify changed files
+        id: classify
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.info('No pull_request payload; running full checks.');
+              core.setOutput('docs_only', 'false');
+              core.setOutput('needs_python', 'true');
+              return;
+            }
+
+            const isPureDoc = (p) => {
+              const norm = String(p).replace(/\\/g, '/');
+              if (norm.startsWith('.agents/')) return true;
+              if (norm === 'AGENTS.md' || norm === 'CLAUDE.md' || norm === '.github/CONTRIBUTING.md') return true;
+              if (norm.startsWith('.github/ISSUE_TEMPLATE/')) return true;
+              if (/^scripts\/nb3-batch-split\/README(?:\.[^/]+)?\.md$/i.test(norm)) return true;
+              if (/^docs\/[^/]+\.md$/i.test(norm)) {
+                const lower = norm.toLowerCase();
+                if (lower === 'docs/assets_license.md' || lower === 'docs/readme.ja.md' || lower === 'docs/readme.ko.md') {
+                  return false;
+                }
+                return true;
+              }
+              return false;
+            };
+
+            const isPythonRelevant = (p) => {
+              const norm = String(p).replace(/\\/g, '/');
+              return (
+                norm.startsWith('scripts/nb3-batch-split/') ||
+                norm === 'pyproject.toml' ||
+                norm === 'uv.lock' ||
+                norm === '.python-version' ||
+                norm === 'tests/batchSplit.test.mjs' ||
+                norm === '.github/workflows/pr-check.yml'
+              );
+            };
+
+            let files;
+            try {
+              files = await github.paginate(github.rest.pulls.listFiles, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+                per_page: 100,
+              });
+            } catch (err) {
+              core.warning(`Failed to list PR files (${err.message}); falling back to full checks with Python.`);
+              core.setOutput('docs_only', 'false');
+              core.setOutput('needs_python', 'true');
+              return;
+            }
+
+            const expectedCount = Number(pr.changed_files ?? files.length);
+            if (!Array.isArray(files) || files.length === 0 || files.length < expectedCount || files.length >= 3000) {
+              core.warning(
+                `Changed file list incomplete (got ${files?.length ?? 0}, expected ${expectedCount}); falling back to full checks with Python.`
+              );
+              core.setOutput('docs_only', 'false');
+              core.setOutput('needs_python', 'true');
+              return;
+            }
+
+            const allPaths = [];
+            for (const f of files) {
+              if (f.filename) allPaths.push(f.filename);
+              if (f.previous_filename) allPaths.push(f.previous_filename);
+            }
+
+            const docsOnly = allPaths.length > 0 && allPaths.every(isPureDoc);
+            const needsPython = !docsOnly && allPaths.some(isPythonRelevant);
+
+            core.setOutput('docs_only', String(docsOnly));
+            core.setOutput('needs_python', String(needsPython));
+            if (docsOnly) {
+              core.info(`Docs/meta-only PR (${allPaths.length} path(s)): skipping checkout, install, and build gates.`);
+            } else {
+              core.info(`Running build/pack gates (docs_only=false, paths=${allPaths.length}).`);
+            }
+
+      - uses: actions/checkout@v7
+        if: steps.classify.outputs.docs_only != 'true'
+
+      - uses: pnpm/action-setup@v6
+        if: steps.classify.outputs.docs_only != 'true'
+
+      - uses: actions/setup-node@v7
+        if: steps.classify.outputs.docs_only != 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install JS deps
+        if: steps.classify.outputs.docs_only != 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Run pack gates, typecheck, and build
+        if: steps.classify.outputs.docs_only != 'true'
+        run: node scripts/ci-run-checks.mjs --build-and-gates
+
+  tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Classify changed files
+        id: classify
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.info('No pull_request payload; running full checks.');
+              core.setOutput('docs_only', 'false');
+              core.setOutput('needs_python', 'true');
+              return;
+            }
+
+            const isPureDoc = (p) => {
+              const norm = String(p).replace(/\\/g, '/');
+              if (norm.startsWith('.agents/')) return true;
+              if (norm === 'AGENTS.md' || norm === 'CLAUDE.md' || norm === '.github/CONTRIBUTING.md') return true;
+              if (norm.startsWith('.github/ISSUE_TEMPLATE/')) return true;
+              if (/^scripts\/nb3-batch-split\/README(?:\.[^/]+)?\.md$/i.test(norm)) return true;
+              if (/^docs\/[^/]+\.md$/i.test(norm)) {
+                const lower = norm.toLowerCase();
+                if (lower === 'docs/assets_license.md' || lower === 'docs/readme.ja.md' || lower === 'docs/readme.ko.md') {
+                  return false;
+                }
+                return true;
+              }
+              return false;
+            };
+
+            const isPythonRelevant = (p) => {
+              const norm = String(p).replace(/\\/g, '/');
+              return (
+                norm.startsWith('scripts/nb3-batch-split/') ||
+                norm === 'pyproject.toml' ||
+                norm === 'uv.lock' ||
+                norm === '.python-version' ||
+                norm === 'tests/batchSplit.test.mjs' ||
+                norm === '.github/workflows/pr-check.yml'
+              );
+            };
+
+            let files;
+            try {
+              files = await github.paginate(github.rest.pulls.listFiles, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+                per_page: 100,
+              });
+            } catch (err) {
+              core.warning(`Failed to list PR files (${err.message}); falling back to full checks with Python.`);
+              core.setOutput('docs_only', 'false');
+              core.setOutput('needs_python', 'true');
+              return;
+            }
+
+            const expectedCount = Number(pr.changed_files ?? files.length);
+            if (!Array.isArray(files) || files.length === 0 || files.length < expectedCount || files.length >= 3000) {
+              core.warning(
+                `Changed file list incomplete (got ${files?.length ?? 0}, expected ${expectedCount}); falling back to full checks with Python.`
+              );
+              core.setOutput('docs_only', 'false');
+              core.setOutput('needs_python', 'true');
+              return;
+            }
+
+            const allPaths = [];
+            for (const f of files) {
+              if (f.filename) allPaths.push(f.filename);
+              if (f.previous_filename) allPaths.push(f.previous_filename);
+            }
+
+            const docsOnly = allPaths.length > 0 && allPaths.every(isPureDoc);
+            const needsPython = !docsOnly && allPaths.some(isPythonRelevant);
+
+            core.setOutput('docs_only', String(docsOnly));
+            core.setOutput('needs_python', String(needsPython));
+            if (docsOnly) {
+              core.info(`Docs/meta-only PR (${allPaths.length} path(s)): skipping checkout, install, and tests.`);
+            } else {
+              core.info(`Running unit tests (docs_only=false, needs_python=${needsPython}, paths=${allPaths.length}).`);
+            }
+
+      - uses: actions/checkout@v7
+        if: steps.classify.outputs.docs_only != 'true'
+
+      - uses: pnpm/action-setup@v6
+        if: steps.classify.outputs.docs_only != 'true'
+
+      - uses: actions/setup-node@v7
+        if: steps.classify.outputs.docs_only != 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: astral-sh/setup-uv@v7
+        if: steps.classify.outputs.docs_only != 'true' && steps.classify.outputs.needs_python == 'true'
+        with:
+          enable-cache: true
+
+      - name: Install Python deps
+        if: steps.classify.outputs.docs_only != 'true' && steps.classify.outputs.needs_python == 'true'
+        run: uv sync --frozen
+
+      - name: Install JS deps
+        if: steps.classify.outputs.docs_only != 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Run unit tests
+        if: steps.classify.outputs.docs_only != 'true'
+        run: pnpm run test:pet

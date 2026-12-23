@@ -1,0 +1,29 @@
+title: "[Show] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Show us what you built! Characters rigged with the studio or the Agent Skill, forks, VTuber setups, experiments…
+        Only share assets you have the rights to share.
+        晒出你的作品：用本项目或 Agent Skill 制作的角色、二创、VTuber 方案等。请只分享你拥有权利的素材。
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you make? / 作品介绍
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Images / GIF / video · 图片或视频
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (demo / repo / post) · 链接
+  - type: textarea
+    id: notes
+    attributes:
+      label: Workflow notes / 制作心得
+      description: Prompts, part counts, tweaks to the pipeline — helps others learn. 提示词、拆分层数、流程调整等。

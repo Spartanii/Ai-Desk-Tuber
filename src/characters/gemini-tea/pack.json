@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "id": "gemini-tea",
+  "creator": {
+    "name": "ZipZipPipe (design) · NB3",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 107,
+  "collection": "ai-girls",
+  "accent": "#A88CFF",
+  "assetBase": "./characters/gemini-tea",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    },
+    "collarTop": 0.3438,
+    "lashBend": true,
+    "eyeGaze": {
+      "irisX": 11.5,
+      "irisUpY": 4.6,
+      "irisDownY": 7.8,
+      "pupilX": 11.5,
+      "pupilUpY": 4.6,
+      "pupilDownY": 7.8,
+      "highlightMainX": 12.4,
+      "highlightMainY": 6,
+      "highlightSubX": 10.8,
+      "highlightSubY": 5.4
+    }
+  },
+  "transform": {
+    "target": "gemini-front",
+    "icon": "✨",
+    "label": {
+      "zh-CN": "站起待机",
+      "zh-TW": "站起待機",
+      "en": "Stand Up",
+      "ja": "立ち上がる",
+      "ko": "일어서기"
+    },
+    "keywords": "stand up 站起 待机 front pose",
+    "accent": "#9B8CFF",
+    "flashColor": "#C5B8FF"
+  },
+  "expressions": [
+    {
+      "id": "blow_tea",
+      "name": "Blow Tea",
+      "nameZh": "吹吹热茶",
+      "accent": "#7DD3FC",
+      "description": "Lean slightly toward the teacup and blow gently on hot tea",
+      "keywords": "blow hot tea 吹茶 嘟嘴",
+      "params": {
+        "ParamAngleX": -12,
+        "ParamAngleY": -16,
+        "ParamAngleZ": -4,
+        "ParamArmR": 0.62,
+        "ParamEyeLOpen": 0.72,
+        "ParamEyeROpen": 0.72,
+        "ParamEyeBallX": -0.45,
+        "ParamEyeBallY": -0.4,
+        "ParamMouthOpenY": 0.28,
+        "ParamMouthPucker": 0.9,
+        "ParamMouthFunnel": 0.6,
+        "ParamCheek": 0.35
+      }
+    },
+    {
+      "id": "sip_tea",
+      "name": "Sip Tea",
+      "nameZh": "品茶满足",
+      "accent": "#F59E0B",
+      "description": "Raise the teacup and savor a warm sip with a happy smile",
+      "keywords": "tea sip drink 喝茶 品茶 满足",
+      "params": {
+        "ParamAngleX": -10,
+        "ParamAngleY": -12,
+        "ParamAngleZ": -6,
+        "ParamArmR": 0.82,
+        "ParamEyeLOpen": 0.08,
+        "ParamEyeROpen": 0.08,
+        "ParamEyeLSmile": 1,
+        "ParamEyeRSmile": 1,
+        "ParamMouthOpenY": 0.08,
+        "ParamMouthForm": 0.85,
+        "ParamCheek": 0.55
+      }
+    }
+  ],
+  "license": "Original user character artwork (non-commercial; rights remain with the original artwork owner)",
+  "i18n": {
+    "zh-CN": {
+      "name": "Gemini 星辉猫娘 (坐下喝茶)",
+      "studioTitle": "Gemini 喝茶时间 Studio",
+      "tagline": "NB3 坐姿喝茶 · 47 件",
+      "featureHint": "坐于星空软垫优雅品茶：支持吹热茶、举杯抿茶、九轴3D转头、猫尾轻晃与一键站起切换",
+      "keywords": "Gemini 喝茶 坐下 tea seated catgirl Live2D NB3"
+    },
+    "zh-TW": {
+      "name": "Gemini 星輝貓娘 (坐下喝茶)",
+      "studioTitle": "Gemini 喝茶時間 Studio",
+      "tagline": "NB3 坐姿喝茶 · 47 件",
+      "featureHint": "坐於星空軟墊優雅品茶：支援吹熱茶、舉杯抿茶、九軸3D轉頭與一鍵站起切換",
+      "keywords": "Gemini 喝茶 坐下 tea seated catgirl Live2D NB3"
+    },
+    "en": {
+      "name": "Gemini Starlit Catgirl (Tea Time)",
+      "studioTitle": "Gemini Tea Time Studio",
+      "tagline": "NB3 Seated Tea · 47 Parts",
+      "featureHint": "Cozy seated tea-drinking pose on a starry cushion with sip/blow tea expressions, 9-axis head & one-click stand-up transform",
+      "keywords": "Gemini tea seated catgirl cushion Live2D NB3"
+    },
+    "ja": {
+      "name": "Gemini 星輝猫娘 (お茶タイム)",
+      "studioTitle": "Gemini お茶タイム Studio",
+      "tagline": "NB3 お座りお茶 · 47パーツ",
+      "featureHint": "星空クッションでお茶を楽しむ座りポーズ：お茶を吹く・飲む表情、9軸頭部、立ち姿切替に対応",
+      "keywords": "Gemini お茶 座り 猫娘 Live2D NB3"
+    },
+    "ko": {
+      "name": "Gemini 별빛 고양이 소녀 (티타임)",
+      "studioTitle": "Gemini 티타임 Studio",
+      "tagline": "NB3 앉아 차 마시기 · 47파츠",
+      "featureHint": "별빛 쿠션에 앉아 차를 마시는 포즈: 차 불기/마시기 표정, 9축 머리 및 일어서기 전환 지원",
+      "keywords": "Gemini 티타임 앉기 차 마시기 고양이 소녀 Live2D NB3"
+    }
+  }
+}

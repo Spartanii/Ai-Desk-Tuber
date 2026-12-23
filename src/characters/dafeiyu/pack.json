@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "id": "dafeiyu",
+  "creator": { "name": "2217173240", "url": "https://github.com/2217173240" },
+  "order": 1,
+  "accent": "#0EA5E9",
+  "assetBase": "./characters/dafeiyu",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": ["avatar.png", "parts/face_base.png"],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.09,
+      "offsetY": 5.5
+    }
+  },
+  "props": [
+    {
+      "id": "prop_iron_basin_hat",
+      "icon": "🪖",
+      "attach": "head",
+      "label": {
+        "zh-CN": "头顶铁盆",
+        "zh-TW": "頭頂鐵盆",
+        "en": "Iron Basin Hat",
+        "ja": "鉄タライ帽",
+        "ko": "철대야 모자"
+      },
+      "keywords": "铁盆 头盔 防御性编程 扣铁盆 basin helmet hat"
+    },
+    {
+      "id": "prop_white_rice_bowl",
+      "icon": "🍚",
+      "attach": "hand_R",
+      "label": {
+        "zh-CN": "热气白米饭",
+        "zh-TW": "熱氣白米飯",
+        "en": "White Rice Bowl",
+        "ja": "大盛り白ご飯",
+        "ko": "흰쌀밥"
+      },
+      "keywords": "白米饭 干饭 吃饭 米饭 筷子 token rice bowl eat"
+    },
+    {
+      "id": "prop_begging_basin",
+      "icon": "🥣",
+      "attach": "hand_L",
+      "label": {
+        "zh-CN": "要饭铁盆",
+        "zh-TW": "要飯鐵盆",
+        "en": "Rice Basin",
+        "ja": "鉄ボウル",
+        "ko": "밥그릇 대야"
+      },
+      "keywords": "铁盆 干饭盆 要饭盆 勺子 敲盆 begging basin spoon"
+    },
+    {
+      "id": "prop_fat_fish_plush",
+      "icon": "🐋",
+      "attach": "shoulder_R",
+      "label": {
+        "zh-CN": "大肥鱼玩偶",
+        "zh-TW": "大肥魚玩偶",
+        "en": "Whale Plush",
+        "ja": "クジラぬいぐるみ",
+        "ko": "고래 인형"
+      },
+      "keywords": "蓝色大肥鱼 玩偶 抱枕 鲸鱼 plush whale fish"
+    },
+    {
+      "id": "prop_server_busy",
+      "icon": "⚠️",
+      "attach": "head_float",
+      "label": {
+        "zh-CN": "服务器繁忙",
+        "zh-TW": "伺服器繁忙",
+        "en": "Server Busy",
+        "ja": "サーバー混雑",
+        "ko": "서버 혼잡"
+      },
+      "keywords": "服务器繁忙 请稍后再试 报错 弹窗 server busy warning"
+    },
+    {
+      "id": "prop_deepthink_bubble",
+      "icon": "💭",
+      "attach": "head_float",
+      "label": {
+        "zh-CN": "深度思考中",
+        "zh-TW": "深度思考中",
+        "en": "DeepThink",
+        "ja": "深く思考中",
+        "ko": "깊이 생각 중"
+      },
+      "keywords": "深度思考 r1 冒烟 思考气泡 deepthink thinking bubble"
+    }
+  ],
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "大肥鱼",
+      "studioTitle": "大肥鱼 Studio",
+      "tagline": "DeepSeek 蓝鲸女仆 · 55 件（含 6 件梗道具）",
+      "featureHint": "头顶铁盆、热气白米饭、服务器繁忙与三段深海鲸尾联动",
+      "keywords": "大肥鱼 换大肥鱼 dafeiyu deepseek whale fish 鲸鱼 女仆 maid fin 铁盆 白米饭 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "大肥魚",
+      "studioTitle": "大肥魚 Studio",
+      "tagline": "DeepSeek 藍鯨女僕 · 55 件（含 6 件梗道具）",
+      "featureHint": "頭頂鐵盆、熱氣白米飯、伺服器繁忙與三段深海鯨尾聯動",
+      "keywords": "大肥魚 換大肥魚 dafeiyu deepseek whale fish 鯨魚 女僕 maid fin 鐵盆 白米飯 換角色 switch character"
+    },
+    "en": {
+      "name": "Dafeiyu",
+      "studioTitle": "Dafeiyu Studio",
+      "tagline": "DeepSeek Whale Maid · 55 Parts (6 Meme Props)",
+      "featureHint": "Iron basin hat, white rice bowl, Server Busy & 3-stage whale tail",
+      "keywords": "dafeiyu deepseek whale maid fin tail rice basin props switch character"
+    },
+    "ja": {
+      "name": "ディーシーちゃん",
+      "studioTitle": "ディーシーちゃん Studio",
+      "tagline": "DeepSeek クジラメイド · 55パーツ（小物6種）",
+      "featureHint": "鉄タライ・白ご飯・サーバー混雑などの小物＆3段クジラ尻尾",
+      "keywords": "ディーシーちゃん dafeiyu deepseek クジラ メイド 小物 キャラ切替"
+    },
+    "ko": {
+      "name": "다페이위",
+      "studioTitle": "다페이위 Studio",
+      "tagline": "DeepSeek 고래 메이드 · 55파츠 (소품 6종)",
+      "featureHint": "철대야 모자·흰쌀밥·서버 혼잡 소품 및 3단 고래 꼬리",
+      "keywords": "다페이위 dafeiyu deepseek 고래 메이드 소품 캐릭터 전환"
+    }
+  }
+}

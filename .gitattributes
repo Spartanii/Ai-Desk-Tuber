@@ -1,0 +1,3 @@
+# Mark bundled MediaPipe WASM/JS runtime as vendored so GitHub Linguist accurately detects TypeScript
+public/mediapipe/** linguist-vendored
+*.min.js linguist-vendored

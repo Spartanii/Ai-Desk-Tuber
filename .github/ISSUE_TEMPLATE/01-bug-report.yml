@@ -1,0 +1,80 @@
+name: 🐛 Bug report / 问题反馈
+description: Something is broken in the studio, engine, tracking or build. 功能异常或报错。
+title: "[Bug]: "
+labels: ["bug", "status: needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please search [existing issues](https://github.com/Misakago/langcore-live2d-studio/issues) first.
+        A follow-up PR must say `Fixes #<this issue>`.
+        Reports in English, Chinese, Japanese or Korean are welcome.
+        感谢反馈！提交前请先搜索已有 issue。后续 PR 必须写 `Fixes #本issue`。中文 / English / 日本語 / 한국어 均可。
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 模块
+      multiple: true
+      options:
+        - Rendering engine (WebGL2 / FFD / stencil) · 渲染
+        - Physics3 · 物理
+        - Face tracking / lip-sync / privacy mode · 面捕
+        - 47-part model / rig.json · 模型
+        - Nano Banana 3 decomposition · 拆分流程
+        - Studio UI / lightbox / themes · 界面
+        - Mobile gestures & layout · 移动端
+        - Translations · 多语言
+        - Agent Skill (nb3-live2d-studio) · Agent 技能
+        - Build / Cloudflare deploy · 构建部署
+        - Other · 其他
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / 问题描述
+      description: What did you expect, and what happened instead? 期望行为与实际行为。
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1. Open the live demo
+        2. Enable face tracking
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where / 运行方式
+      options:
+        - Live demo (workers.dev)
+        - Local `pnpm run dev`
+        - Local build / self-deployed
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS & device / 浏览器、系统与设备
+      placeholder: "e.g. Chrome 131 · macOS 15 · M2 / Safari iOS 18 · iPhone 15"
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU / WebGL info (optional)
+      description: From https://webglreport.com/?v=2 if rendering looks wrong. 渲染异常时请提供。
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console logs / 控制台日志
+      render: shell
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or recordings / 截图或录屏
+      description: Drag & drop here. Please don't upload webcam footage of other people. 请勿上传他人面部画面。

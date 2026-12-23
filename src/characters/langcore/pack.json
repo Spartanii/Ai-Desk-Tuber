@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "langcore",
+  "creator": { "name": "Misakago", "url": "https://github.com/Misakago" },
+  "order": 0,
+  "accent": "#2E7EF7",
+  "assetBase": "./model",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": ["avatar.png"],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.2,
+      "offsetY": 11
+    },
+    "collarTop": 0.328,
+    "lashBend": true,
+    "eyeGaze": {
+      "irisX": 9.5,
+      "irisUpY": 3.8,
+      "irisDownY": 6.5,
+      "pupilX": 9.5,
+      "pupilUpY": 3.8,
+      "pupilDownY": 6.5,
+      "highlightMainX": 10.0,
+      "highlightMainY": 5.0,
+      "highlightSubX": 9.0,
+      "highlightSubY": 4.6
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "语核酱",
+      "studioTitle": "语核酱 Studio",
+      "tagline": "赛博猫耳 · 47 件经典精模",
+      "featureHint": "赛博猫耳 LED 随表情脉动",
+      "keywords": "语核酱 换语核酱 langcore cyber cat 猫耳 星星眼 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "語核醬",
+      "studioTitle": "語核醬 Studio",
+      "tagline": "賽博貓耳 · 47 件經典精模",
+      "featureHint": "賽博貓耳 LED 隨表情脈動",
+      "keywords": "語核醬 換語核醬 langcore cyber cat 貓耳 星星眼 換角色 switch character"
+    },
+    "en": {
+      "name": "LangCore",
+      "studioTitle": "LangCore Studio",
+      "tagline": "Cyber Cat-Girl · 47 Parts",
+      "featureHint": "Cyber cat-ear LEDs pulse with expressions",
+      "keywords": "langcore cyber cat ears led starry switch character"
+    },
+    "ja": {
+      "name": "語核ちゃん",
+      "studioTitle": "語核ちゃん Studio",
+      "tagline": "サイバー猫耳 · 47パーツ",
+      "featureHint": "サイバー猫耳 LED が表情と連動して光ります",
+      "keywords": "語核ちゃん langcore 猫耳 サイバー キャラ切替"
+    },
+    "ko": {
+      "name": "랑코어",
+      "studioTitle": "랑코어 Studio",
+      "tagline": "사이버 고양이 귀 · 47파츠",
+      "featureHint": "사이버 고양이 귀 LED가 표정에 맞춰 빛납니다",
+      "keywords": "랑코어 langcore 고양이 귀 사이버 캐릭터 전환"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Dependencies & build outputs
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+dist/
+coverage/
+exports/
+.wrangler/
+.env
+.env.*
+*.local
+public/avatars/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local agent session logs, packaging, demos & standalone scratch assets (keep repo focused on LangCore + Skill)
+agy-session-*.md
+*.zip
+*.mp4
+bilibili-cover.jpg
+github-social-preview.png
+520954065f0b2315dac95d7df151307a.jpg
+assets-src/
+scripts/process_lumi_rig.mjs

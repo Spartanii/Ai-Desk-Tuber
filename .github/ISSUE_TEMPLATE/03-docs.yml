@@ -1,0 +1,22 @@
+name: 📚 Docs / Agent Skill / 文档
+description: Errors or gaps in README, docs/LIVE2D_BEST_PRACTICES.md or the nb3-live2d-studio skill. 文档或技能说明问题。
+title: "[Docs]: "
+labels: ["documentation", "status: needs triage"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: File or section / 文件或章节
+      placeholder: ".agents/skills/nb3-live2d-studio/references/nb3-part-decomposition.md"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What's wrong or missing? / 问题或缺失内容
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change / 修改建议

@@ -1,0 +1,43 @@
+name: 🎭 Character remake / 角色复刻
+description: You rigged a new character with the studio or nb3-live2d-studio skill and hit a wall — or want it tracked. 用本仓库或 Agent Skill 复刻角色时的问题与记录。
+title: "[Remake]: "
+labels: ["enhancement", "area: nano-banana", "status: needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue type is for **tracked remake work**. Finished showcases belong in [Discussions › Show and tell](https://github.com/Misakago/langcore-live2d-studio/discussions/categories/show-and-tell).
+        Describe the blocker and the steps that reproduce it.
+        已完成的作品请发讨论区 Show and tell；这里只跟踪卡点和可复现的流程问题。
+  - type: textarea
+    id: goal
+    attributes:
+      label: What character / sheet? / 角色与设定图
+      description: Describe the sheet (no copyrighted art you cannot share). 请勿上传无权分享的原画。
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did it fail? / 卡在哪一步
+      options:
+        - Nano Banana 3 part decomposition · 拆件
+        - Pixel alignment / halo · 像素对齐或描边
+        - Rig / physics · 绑定或物理
+        - Face tracking mapping · 面捕映射
+        - Agent Skill follow-through · Skill 执行
+        - Other · 其他
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / 现象
+    validations:
+      required: true
+  - type: checkboxes
+    id: contrib
+    attributes:
+      label: Follow-up PR
+      options:
+        - label: I will open a PR that says `Fixes #<this issue>`. 我会提交带 Fixes #本 issue 的 PR。

@@ -1,0 +1,17 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📘 Contributing / 贡献指南
+    url: https://github.com/Misakago/langcore-live2d-studio/blob/main/.github/CONTRIBUTING.md
+    about: Issue first, then PR with Fixes #N. 必须先开 Issue，PR 用 Fixes #编号 关联。
+  - name: 💬 Q&A / 使用提问
+    url: https://github.com/Misakago/langcore-live2d-studio/discussions/categories/q-a
+    about: How-to questions, setup help, Agent Skill usage — please ask in Discussions. 使用问题请到讨论区提问。
+  - name: 💡 Ideas / 想法交流
+    url: https://github.com/Misakago/langcore-live2d-studio/discussions/categories/ideas
+    about: Early-stage ideas and open-ended proposals. 尚不成熟的想法请先在讨论区交流。
+  - name: 🙌 Show and tell / 作品展示
+    url: https://github.com/Misakago/langcore-live2d-studio/discussions/categories/show-and-tell
+    about: Share characters you rigged with this studio or the nb3-live2d-studio skill. 分享你的作品。
+  - name: 🌐 Live Demo
+    url: https://langcore-live2d-studio.togetherconsider.workers.dev
+    about: Try the latest deployed studio. 在线体验最新版本。

@@ -1,0 +1,1256 @@
+{
+  "schema": 2,
+  "modelName": "dafeiyu-deepseek-native-rgba",
+  "version": "7.0.0-peeled-1to1",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "headPivot": [
+    432.0,
+    314.0
+  ],
+  "neckPivot": [
+    432.0,
+    340.0
+  ],
+  "eyeLCenter": [
+    471.7,
+    231.0
+  ],
+  "eyeRCenter": [
+    392.3,
+    231.4
+  ],
+  "mouthCenter": [
+    432.0,
+    281.0
+  ],
+  "bust": {"left": [481, 476], "right": [383, 476], "radius": [52, 58], "amount": 1.0},
+  "hairHang": 0.85,
+  "parts": [
+    {
+      "id": "whale_tail",
+      "name": "Whale Tail",
+      "nameZh": "深海鲸尾",
+      "group": "accessory",
+      "zIndex": 0,
+      "pivot": [
+        590.0,
+        860.0
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/dafeiyu/parts/whale_tail.png",
+      "bounds": {
+        "x": 570,
+        "y": 842,
+        "w": 254,
+        "h": 293
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "波浪背发",
+      "group": "hair",
+      "zIndex": 1,
+      "pivot": [
+        432.0,
+        245.0
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/dafeiyu/parts/back_hair.png",
+      "bounds": {
+        "x": 145,
+        "y": 82,
+        "w": 561,
+        "h": 659
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Sleeve",
+      "nameZh": "右手臂与泡泡袖",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        332.0,
+        392.0
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/dafeiyu/parts/arm_R.png",
+      "bounds": {
+        "x": 86,
+        "y": 346,
+        "w": 277,
+        "h": 474
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Sleeve",
+      "nameZh": "左手臂与泡泡袖",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        532.0,
+        392.0
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/dafeiyu/parts/arm_L.png",
+      "bounds": {
+        "x": 501,
+        "y": 346,
+        "w": 277,
+        "h": 474
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body, Neck & Stockings",
+      "nameZh": "躯干、延伸颈与白丝",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432.0,
+        560.0
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/dafeiyu/parts/body_inner.png",
+      "bounds": {
+        "x": 282,
+        "y": 269,
+        "w": 300,
+        "h": 883
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部动态阴影",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        432.0,
+        304.0
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/neck_shadow.png",
+      "bounds": {
+        "x": 406,
+        "y": 301,
+        "w": 51,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Pleated Maid Skirt",
+      "nameZh": "深蓝百褶女仆裙",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        432.0,
+        588.0
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/dafeiyu/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 154,
+        "y": 574,
+        "w": 554,
+        "h": 382
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_bow_back_R",
+      "name": "Back Waist Bow R",
+      "nameZh": "腰后蝴蝶结（右）",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        356.0,
+        596.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/waist_bow_back_R.png",
+      "bounds": {
+        "x": 293,
+        "y": 569,
+        "w": 62,
+        "h": 101
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "waist_bow_back_L",
+      "name": "Back Waist Bow L",
+      "nameZh": "腰后蝴蝶结（左）",
+      "group": "body",
+      "zIndex": 8,
+      "pivot": [
+        508.0,
+        596.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/waist_bow_back_L.png",
+      "bounds": {
+        "x": 508,
+        "y": 569,
+        "w": 64,
+        "h": 101
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "apron_main",
+      "name": "White Maid Apron",
+      "nameZh": "白色蕾丝围裙",
+      "group": "body",
+      "zIndex": 9,
+      "pivot": [
+        432.0,
+        588.0
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/dafeiyu/parts/apron_main.png",
+      "bounds": {
+        "x": 237,
+        "y": 575,
+        "w": 388,
+        "h": 314
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "bodice_chest",
+      "name": "Maid Bodice, Collar & Bow",
+      "nameZh": "女仆胸衣、白领与蓝宝石结",
+      "group": "body",
+      "zIndex": 10,
+      "pivot": [
+        432.0,
+        445.0
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/dafeiyu/parts/bodice_chest.png",
+      "bounds": {
+        "x": 298,
+        "y": 302,
+        "w": 276,
+        "h": 286
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "原画无耳脸模",
+      "group": "head",
+      "zIndex": 11,
+      "pivot": [
+        432.0,
+        238.0
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/dafeiyu/parts/face_base.png",
+      "bounds": {
+        "x": 346,
+        "y": 85,
+        "w": 172,
+        "h": 234
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "精致鼻尖",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        432.0,
+        257.0
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/dafeiyu/parts/nose.png",
+      "bounds": {
+        "x": 428,
+        "y": 254,
+        "w": 6,
+        "h": 8
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera (Stencil)",
+      "nameZh": "右眼白（蒙版）",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        392.3,
+        231.4
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 371,
+        "y": 215,
+        "w": 40,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右蓝宝石虹膜",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        392.3,
+        231.4
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 377,
+        "y": 220,
+        "w": 32,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_iris_glow",
+      "name": "Right Iris Glow",
+      "nameZh": "右虹膜底光",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        392.3,
+        235.4
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_R_iris_glow.png",
+      "bounds": {
+        "x": 380,
+        "y": 231,
+        "w": 27,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Sub Highlight",
+      "nameZh": "右眼副高光",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        396.3,
+        235.4
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 377,
+        "y": 224,
+        "w": 32,
+        "h": 16
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Main Highlight",
+      "nameZh": "右眼主高光",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        388.3,
+        227.4
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 386,
+        "y": 236,
+        "w": 16,
+        "h": 7
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Overlay",
+      "nameZh": "右星星眼叠层",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        392.3,
+        231.4
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 375,
+        "y": 216,
+        "w": 35,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        392.3,
+        241.4
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/dafeiyu/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 374,
+        "y": 237,
+        "w": 32,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右上睫毛",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        392.3,
+        223.4
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 360,
+        "y": 214,
+        "w": 51,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Eyelid Crease",
+      "nameZh": "右双眼皮褶",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        392.3,
+        217.4
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/dafeiyu/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 383,
+        "y": 212,
+        "w": 20,
+        "h": 7
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右微笑闭眼",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        392.3,
+        231.4
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 362,
+        "y": 220,
+        "w": 51,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera (Stencil)",
+      "nameZh": "左眼白（蒙版）",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        471.7,
+        231.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 451,
+        "y": 213,
+        "w": 40,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左蓝宝石虹膜",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        471.7,
+        231.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 448,
+        "y": 218,
+        "w": 47,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_iris_glow",
+      "name": "Left Iris Glow",
+      "nameZh": "左虹膜底光",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        471.7,
+        235.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_L_iris_glow.png",
+      "bounds": {
+        "x": 456,
+        "y": 231,
+        "w": 28,
+        "h": 11
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Sub Highlight",
+      "nameZh": "左眼副高光",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        467.7,
+        235.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 462,
+        "y": 222,
+        "w": 33,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Main Highlight",
+      "nameZh": "左眼主高光",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        467.7,
+        227.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 448,
+        "y": 223,
+        "w": 39,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Overlay",
+      "nameZh": "左星星眼叠层",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        471.7,
+        231.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 455,
+        "y": 216,
+        "w": 35,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        471.7,
+        241.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/dafeiyu/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 459,
+        "y": 237,
+        "w": 35,
+        "h": 14
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左上睫毛",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        471.7,
+        223.0
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 450,
+        "y": 210,
+        "w": 53,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Eyelid Crease",
+      "nameZh": "左双眼皮褶",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        471.7,
+        217.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/dafeiyu/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 452,
+        "y": 211,
+        "w": 20,
+        "h": 9
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左微笑闭眼",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        471.7,
+        231.0
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 449,
+        "y": 220,
+        "w": 54,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Eyebrow",
+      "nameZh": "右眉",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        390.0,
+        208.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/dafeiyu/parts/brow_R.png",
+      "bounds": {
+        "x": 370,
+        "y": 194,
+        "w": 44,
+        "h": 12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Eyebrow",
+      "nameZh": "左眉",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        474.0,
+        208.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/dafeiyu/parts/brow_L.png",
+      "bounds": {
+        "x": 447,
+        "y": 193,
+        "w": 48,
+        "h": 13
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity (Stencil)",
+      "nameZh": "口腔底色（蒙版）",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        432.0,
+        281.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 411,
+        "y": 269,
+        "w": 41,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "粉红舌头",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        432.0,
+        286.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 413,
+        "y": 280,
+        "w": 37,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "洁白上牙",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        432.0,
+        275.0
+      ],
+      "meshCols": 4,
+      "meshRows": 2,
+      "src": "./characters/dafeiyu/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 411,
+        "y": 269,
+        "w": 41,
+        "h": 15
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Outline",
+      "nameZh": "张口唇线",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        432.0,
+        281.0
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 412,
+        "y": 270,
+        "w": 39,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout / O Mouth",
+      "nameZh": "嘟嘴 O 型口",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        432.0,
+        280.0
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/mouth_pout.png",
+      "bounds": {
+        "x": 420,
+        "y": 272,
+        "w": 23,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Smile",
+      "nameZh": "温柔闭嘴微笑",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        432.0,
+        279.5
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/dafeiyu/parts/mouth_closed.png",
+      "bounds": {
+        "x": 416,
+        "y": 275,
+        "w": 31,
+        "h": 10
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "head_fin_R",
+      "name": "Right Whale Head Fin",
+      "nameZh": "右蓝鲸头鳍",
+      "group": "accessory",
+      "zIndex": 41,
+      "pivot": [
+        344.0,
+        226.0
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/head_fin_R.png",
+      "bounds": {
+        "x": 244,
+        "y": 198,
+        "w": 115,
+        "h": 87
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "head_fin_L",
+      "name": "Left Whale Head Fin",
+      "nameZh": "左蓝鲸头鳍",
+      "group": "accessory",
+      "zIndex": 42,
+      "pivot": [
+        520.0,
+        226.0
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/head_fin_L.png",
+      "bounds": {
+        "x": 508,
+        "y": 196,
+        "w": 115,
+        "h": 89
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "maid_headdress",
+      "name": "Maid Lace Headdress",
+      "nameZh": "白色蕾丝女仆头饰",
+      "group": "accessory",
+      "zIndex": 43,
+      "pivot": [
+        432.0,
+        118.0
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/maid_headdress.png",
+      "bounds": {
+        "x": 318,
+        "y": 56,
+        "w": 233,
+        "h": 135
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Ahoge Strand",
+      "nameZh": "弹性呆毛",
+      "group": "hair",
+      "zIndex": 44,
+      "pivot": [
+        432.0,
+        86.0
+      ],
+      "meshCols": 6,
+      "meshRows": 8,
+      "src": "./characters/dafeiyu/parts/ahoge.png",
+      "bounds": {
+        "x": 354,
+        "y": 27,
+        "w": 99,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair Lock",
+      "nameZh": "右侧波浪鬓角",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        366.0,
+        235.0
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/dafeiyu/parts/hair_side_R.png",
+      "bounds": {
+        "x": 315,
+        "y": 217,
+        "w": 78,
+        "h": 201
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair Lock",
+      "nameZh": "左侧波浪鬓角",
+      "group": "hair",
+      "zIndex": 46,
+      "pivot": [
+        498.0,
+        235.0
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/dafeiyu/parts/hair_side_L.png",
+      "bounds": {
+        "x": 465,
+        "y": 217,
+        "w": 72,
+        "h": 208
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs & Crown",
+      "nameZh": "前发刘海与发冠",
+      "group": "hair",
+      "zIndex": 47,
+      "pivot": [
+        432.0,
+        130.0
+      ],
+      "meshCols": 14,
+      "meshRows": 10,
+      "src": "./characters/dafeiyu/parts/hair_bangs.png",
+      "bounds": {
+        "x": 299,
+        "y": 80,
+        "w": 240,
+        "h": 199
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "bow_head_L",
+      "name": "Sky-Blue Head Bow",
+      "nameZh": "天蓝蝴蝶结发饰",
+      "group": "accessory",
+      "zIndex": 48,
+      "pivot": [
+        546.0,
+        200.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/bow_head_L.png",
+      "bounds": {
+        "x": 526,
+        "y": 173,
+        "w": 44,
+        "h": 53
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "prop_iron_basin_hat",
+      "name": "Iron Basin Helmet (Defensive Coding)",
+      "nameZh": "头顶大铁盆（防御性编程）",
+      "group": "accessory",
+      "zIndex": 49,
+      "pivot": [
+        431.0,
+        134.0
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/prop_iron_basin_hat.png",
+      "bounds": {
+        "x": 320,
+        "y": 14,
+        "w": 222,
+        "h": 128
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_fat_fish_plush",
+      "name": "Chubby Blue Whale Plushie",
+      "nameZh": "蓝色大肥鱼本尊玩偶",
+      "group": "accessory",
+      "zIndex": 50,
+      "pivot": [
+        162.0,
+        430.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/prop_fat_fish_plush.png",
+      "bounds": {
+        "x": 75,
+        "y": 338,
+        "w": 174,
+        "h": 135
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_white_rice_bowl",
+      "name": "Steaming White Rice Bowl (Token Feast)",
+      "nameZh": "热气白米饭 + 筷子（干饭）",
+      "group": "accessory",
+      "role": "prop_hand",
+      "zIndex": 51,
+      "pivot": [
+        146.0,
+        748.0
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/dafeiyu/parts/prop_white_rice_bowl.png",
+      "bounds": {
+        "x": 56,
+        "y": 570,
+        "w": 179,
+        "h": 196
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_begging_basin",
+      "name": "Stainless Steel Rice Basin & Spoon",
+      "nameZh": "不锈钢要饭铁盆 + 勺",
+      "group": "accessory",
+      "role": "prop_hand",
+      "zIndex": 52,
+      "pivot": [
+        720.0,
+        746.0
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/dafeiyu/parts/prop_begging_basin.png",
+      "bounds": {
+        "x": 622,
+        "y": 598,
+        "w": 196,
+        "h": 160
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_server_busy",
+      "name": "Server Busy Warning Card",
+      "nameZh": "「服务器繁忙，请稍后再试」弹窗",
+      "group": "accessory",
+      "zIndex": 53,
+      "pivot": [
+        250.0,
+        224.0
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/prop_server_busy.png",
+      "bounds": {
+        "x": 32,
+        "y": 102,
+        "w": 248,
+        "h": 121
+      },
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "prop_deepthink_bubble",
+      "name": "DeepThink Steaming Thought Bubble",
+      "nameZh": "「深度思考中...」冒烟气泡",
+      "group": "accessory",
+      "zIndex": 54,
+      "pivot": [
+        618.0,
+        218.0
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/dafeiyu/parts/prop_deepthink_bubble.png",
+      "bounds": {
+        "x": 597,
+        "y": 67,
+        "w": 218,
+        "h": 162
+      },
+      "visible": false,
+      "opacity": 1
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+name: Deploy Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'README.en.md'
+      - 'docs/README.*.md'
+      - 'docs/DEPLOYMENT.md'
+      - 'docs/FAQ*.md'
+      - 'docs/CHARACTER_COMPATIBILITY_CHECKLIST*.md'
+      - 'docs/SAR_CARD_PUBLISHING.md'
+      - 'docs/VTS*.md'
+      - 'docs/PLUGIN*.md'
+      - '.agents/**'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - '.github/CONTRIBUTING.md'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/pr-check.yml'
+      - '.github/workflows/pr-requires-issue.yml'
+      - 'scripts/nb3-batch-split/README*.md'
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      show_dafeiyu:
+        description: Show Dafeiyu character pack (VITE_SHOW_DAFEIYU)
+        type: boolean
+        default: false
+
+concurrency:
+  group: cloudflare-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Check packs, typecheck, and build
+        run: node scripts/ci-run-checks.mjs --deploy
+        env:
+          VITE_SHOW_DAFEIYU: ${{ github.event.inputs.show_dafeiyu == 'true' && 'true' || vars.VITE_SHOW_DAFEIYU }}
+
+      - name: Cache lossless WebP assets
+        uses: actions/cache@v5
+        with:
+          path: .cache/optimize-dist-webp
+          key: opt-webp-v1-z8-${{ hashFiles('public/model/parts/*.png', 'public/characters/*/parts/*.png') }}
+          restore-keys: |
+            opt-webp-v1-z8-
+
+      - name: Cache prebuilt libwebp binaries
+        uses: actions/cache@v5
+        with:
+          path: .cache/libwebp
+          key: libwebp-1.6.0-linux-x86-64-1c5ffab71efe
+
+      - name: Setup WebP tools
+        run: |
+          if command -v cwebp >/dev/null 2>&1 && command -v dwebp >/dev/null 2>&1; then
+            echo "Using system libwebp."
+            exit 0
+          fi
+
+          CACHE_BIN="$PWD/.cache/libwebp"
+          if [ -x "$CACHE_BIN/cwebp" ] && [ -x "$CACHE_BIN/dwebp" ]; then
+            echo "$CACHE_BIN" >> "$GITHUB_PATH"
+            echo "Using cached prebuilt libwebp."
+            exit 0
+          fi
+
+          URL="https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0-linux-x86-64.tar.gz"
+          EXPECTED_SHA="1c5ffab71efecefa0e3c23516c3a3a1dccb45cc310ae1095c6f14ae268e38067"
+          TMP_TAR="$(mktemp)"
+          trap 'rm -f "$TMP_TAR"' EXIT
+
+          if [ "$(uname -m)" = "x86_64" ] \
+            && curl -fsSL --retry 2 --connect-timeout 10 --max-time 60 "$URL" -o "$TMP_TAR" \
+            && echo "$EXPECTED_SHA  $TMP_TAR" | sha256sum -c -; then
+            mkdir -p "$CACHE_BIN"
+            tar -xzf "$TMP_TAR" -C "$CACHE_BIN" --strip-components=2 \
+              libwebp-1.6.0-linux-x86-64/bin/cwebp \
+              libwebp-1.6.0-linux-x86-64/bin/dwebp
+            chmod +x "$CACHE_BIN/cwebp" "$CACHE_BIN/dwebp"
+            if "$CACHE_BIN/cwebp" -version >/dev/null 2>&1 && "$CACHE_BIN/dwebp" -version >/dev/null 2>&1; then
+              echo "$CACHE_BIN" >> "$GITHUB_PATH"
+              echo "Installed verified prebuilt libwebp 1.6.0."
+              exit 0
+            fi
+          fi
+
+          echo "Prebuilt libwebp unavailable; falling back to apt-get."
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends webp
+
+      - name: Optimize dist textures (lossless WebP)
+        run: node scripts/deploy/optimize-dist.mjs dist --cache-dir .cache/optimize-dist-webp
+
+      - name: Deploy Workers Static Assets
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config config/wrangler.jsonc

@@ -1,0 +1,23 @@
+title: "[Q&A] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask anything about running the studio, rigging your own character, or using the `nb3-live2d-studio` Agent Skill. Mark the helpful reply as **Answer** ✅.
+        欢迎提问！问题解决后请把有帮助的回复标记为 **Answer**。
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question / 你的问题
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What have you tried? / 已尝试的方法
+  - type: input
+    id: env
+    attributes:
+      label: Environment / 环境（optional）
+      placeholder: "Browser · OS · device · demo or local"

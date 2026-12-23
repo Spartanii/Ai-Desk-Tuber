@@ -1,0 +1,13 @@
+[project]
+name = "langcore-live2d-studio"
+version = "1.0.0"
+description = "Python offline tooling (NB3 batch-split and rear-hair QA) for LangCore Live2D Studio"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "opencv-python-headless",
+    "pillow",
+]
+
+[tool.uv]
+package = false

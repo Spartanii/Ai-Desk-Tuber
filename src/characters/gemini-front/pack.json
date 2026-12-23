@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "id": "gemini-front",
+  "creator": {
+    "name": "ZipZipPipe (design) · NB3",
+    "url": "https://www.pixiv.net/artworks/148186519"
+  },
+  "order": 106,
+  "collection": "ai-girls",
+  "accent": "#9B8CFF",
+  "assetBase": "./characters/gemini-front",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    },
+    "collarTop": 0.2852,
+    "lashBend": true,
+    "eyeGaze": {
+      "irisX": 8.5,
+      "irisUpY": 3.4,
+      "irisDownY": 5.8,
+      "pupilX": 8.5,
+      "pupilUpY": 3.4,
+      "pupilDownY": 5.8,
+      "highlightMainX": 9.2,
+      "highlightMainY": 4.5,
+      "highlightSubX": 8,
+      "highlightSubY": 4.1
+    }
+  },
+  "props": [
+    {
+      "id": "arm_R_tea",
+      "icon": "☕",
+      "attach": "shoulder_R",
+      "label": {
+        "zh-CN": "端起热茶",
+        "zh-TW": "端起熱茶",
+        "en": "Hold Teacup",
+        "ja": "ティーカップを持つ",
+        "ko": "찻잔 들기"
+      },
+      "keywords": "tea cup drink 茶杯 喝茶 热茶 举杯",
+      "hidesParts": [
+        "arm_R",
+        "arm_R_think"
+      ]
+    },
+    {
+      "id": "arm_R_think",
+      "icon": "💭",
+      "attach": "shoulder_R",
+      "label": {
+        "zh-CN": "轻点思考",
+        "zh-TW": "輕點思考",
+        "en": "Thinking Finger",
+        "ja": "考えるポーズ",
+        "ko": "생각 포즈"
+      },
+      "keywords": "think ponders finger 思考 轻点 沉思",
+      "hidesParts": [
+        "arm_R",
+        "arm_R_tea"
+      ]
+    },
+    {
+      "id": "arm_L_read",
+      "icon": "📜",
+      "attach": "shoulder_L",
+      "label": {
+        "zh-CN": "手捧星辉文档",
+        "zh-TW": "手捧星輝文檔",
+        "en": "Hold Starlight Tablet",
+        "ja": "星輝タブレット",
+        "ko": "별빛 태블릿"
+      },
+      "keywords": "read file tablet doc 查看 文件 文档 阅读",
+      "hidesParts": [
+        "arm_L"
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "id": "blow_tea",
+      "name": "Blow Tea",
+      "nameZh": "吹吹热茶",
+      "accent": "#7DD3FC",
+      "description": "Lift the starry teacup in standing pose and gently blow on hot tea",
+      "keywords": "blow hot tea 吹茶 嘟嘴 喝茶",
+      "partVisibility": {
+        "arm_R": false,
+        "arm_R_tea": true,
+        "arm_R_think": false,
+        "arm_L": true,
+        "arm_L_read": false,
+        "arms_lean": false,
+        "arms_error": false,
+        "tea_steam": true
+      },
+      "params": {
+        "ParamAngleX": -12,
+        "ParamAngleY": -15,
+        "ParamAngleZ": -4,
+        "ParamArmR": 0.6,
+        "ParamEyeLOpen": 0.72,
+        "ParamEyeROpen": 0.72,
+        "ParamEyeBallX": -0.45,
+        "ParamEyeBallY": -0.4,
+        "ParamMouthOpenY": 0.28,
+        "ParamMouthPucker": 0.9,
+        "ParamMouthFunnel": 0.6,
+        "ParamCheek": 0.35
+      }
+    },
+    {
+      "id": "drink_tea",
+      "name": "Drink Tea",
+      "nameZh": "小口喝茶",
+      "accent": "#A78BFA",
+      "description": "Bring the starry teacup right up to her lips and take a gentle warm sip",
+      "keywords": "drink tea sipping 喝茶 抿茶 饮茶",
+      "partVisibility": {
+        "arm_R": false,
+        "arm_R_tea": true,
+        "arm_R_think": false,
+        "arm_L": true,
+        "arm_L_read": false,
+        "arms_lean": false,
+        "arms_error": false,
+        "tea_steam": true
+      },
+      "params": {
+        "ParamAngleX": -14,
+        "ParamAngleY": -5,
+        "ParamAngleZ": -7,
+        "ParamArmR": 0.98,
+        "ParamEyeLOpen": 0.32,
+        "ParamEyeROpen": 0.32,
+        "ParamEyeBallX": -0.35,
+        "ParamEyeBallY": -0.25,
+        "ParamMouthOpenY": 0.14,
+        "ParamMouthPucker": 0.58,
+        "ParamMouthFunnel": 0.28,
+        "ParamCheek": 0.48
+      }
+    },
+    {
+      "id": "sip_tea",
+      "name": "Sip Tea",
+      "nameZh": "品茶满足",
+      "accent": "#F59E0B",
+      "description": "Lower the teacup slightly after sipping and savor the warmth with a rosy smile",
+      "keywords": "tea sip finish savor 品茶 满足 回味",
+      "partVisibility": {
+        "arm_R": false,
+        "arm_R_tea": true,
+        "arm_R_think": false,
+        "arm_L": true,
+        "arm_L_read": false,
+        "arms_lean": false,
+        "arms_error": false,
+        "tea_steam": true
+      },
+      "params": {
+        "ParamAngleX": -8,
+        "ParamAngleY": -10,
+        "ParamAngleZ": -5,
+        "ParamArmR": 0.52,
+        "ParamEyeLOpen": 0.08,
+        "ParamEyeROpen": 0.08,
+        "ParamEyeLSmile": 1,
+        "ParamEyeRSmile": 1,
+        "ParamMouthOpenY": 0.08,
+        "ParamMouthForm": 0.88,
+        "ParamCheek": 0.66
+      }
+    },
+    {
+      "id": "think_pose",
+      "name": "Thinking",
+      "nameZh": "轻点思考",
+      "accent": "#A78BFA",
+      "description": "Raise index finger gracefully near cheek while pondering deeply",
+      "keywords": "think ponder 思考 轻点 推理",
+      "partVisibility": {
+        "arm_R": false,
+        "arm_R_tea": false,
+        "arm_R_think": true,
+        "arm_L": true,
+        "arm_L_read": false,
+        "arms_lean": false,
+        "arms_error": false,
+        "tea_steam": false
+      },
+      "params": {
+        "ParamAngleX": 10,
+        "ParamAngleY": 8,
+        "ParamAngleZ": -10,
+        "ParamArmR": 0,
+        "ParamEyeLOpen": 0.88,
+        "ParamEyeROpen": 0.88,
+        "ParamEyeBallX": 0.45,
+        "ParamEyeBallY": 0.4,
+        "ParamMouthForm": -0.1,
+        "ParamMouthPucker": 0.35
+      }
+    },
+    {
+      "id": "read_file",
+      "name": "Read Starlight File",
+      "nameZh": "查看文件",
+      "accent": "#38BDF8",
+      "description": "Hold up the luminous starlight holographic tablet and scan files intently",
+      "keywords": "read file doc 查看 文件 文档 代码",
+      "partVisibility": {
+        "arm_R": true,
+        "arm_R_tea": false,
+        "arm_R_think": false,
+        "arm_L": false,
+        "arm_L_read": true,
+        "arms_lean": false,
+        "arms_error": false,
+        "tea_steam": false
+      },
+      "params": {
+        "ParamAngleX": 11,
+        "ParamAngleY": -8,
+        "ParamAngleZ": 4,
+        "ParamArmL": 0.15,
+        "ParamEyeLOpen": 0.92,
+        "ParamEyeROpen": 0.92,
+        "ParamEyeBallX": 0.38,
+        "ParamEyeBallY": -0.25,
+        "ParamMouthForm": 0.15
+      }
+    },
+    {
+      "id": "work_pose",
+      "name": "Working & Thinking",
+      "nameZh": "执行任务",
+      "accent": "#34D399",
+      "description": "Hold up the starlight holographic tablet with left hand while lightly tapping cheek in thought with right hand",
+      "keywords": "work task run code 工作 执行 任务",
+      "partVisibility": {
+        "arm_R": false,
+        "arm_R_tea": false,
+        "arm_R_think": true,
+        "arm_L": false,
+        "arm_L_read": true,
+        "arms_lean": false,
+        "arms_error": false,
+        "tea_steam": false
+      },
+      "params": {
+        "ParamAngleX": 10,
+        "ParamAngleY": -5,
+        "ParamAngleZ": -4.5,
+        "ParamArmR": 0,
+        "ParamArmL": 0.15,
+        "ParamEyeLOpen": 0.86,
+        "ParamEyeROpen": 0.86,
+        "ParamBrowLY": -0.32,
+        "ParamBrowRY": -0.32,
+        "ParamEyeBallX": 0.36,
+        "ParamEyeBallY": -0.22,
+        "ParamMouthForm": -0.08,
+        "ParamMouthOpenY": 0.02
+      }
+    },
+    {
+      "id": "error_cross",
+      "name": "Error Cross Arms",
+      "nameZh": "严肃报错叉臂",
+      "accent": "#EF4444",
+      "description": "Cross both forearms in an X gesture in front of chest with a serious stern expression",
+      "keywords": "error cross x 报错 出错 叉臂 严肃",
+      "partVisibility": {
+        "arm_R": false,
+        "arm_R_tea": false,
+        "arm_R_think": false,
+        "arm_L": false,
+        "arm_L_read": false,
+        "arms_lean": false,
+        "arms_error": true,
+        "tea_steam": false
+      },
+      "params": {
+        "ParamAngleX": 0,
+        "ParamAngleY": -2.5,
+        "ParamAngleZ": -2,
+        "ParamEyeLOpen": 0.82,
+        "ParamEyeROpen": 0.82,
+        "ParamBrowLY": -0.82,
+        "ParamBrowRY": -0.82,
+        "ParamMouthForm": -0.58,
+        "ParamMouthOpenY": 0.04
+      }
+    },
+    {
+      "id": "taskbar_lean",
+      "name": "Taskbar Lean",
+      "nameZh": "趴任务栏",
+      "accent": "#F472B6",
+      "description": "Rest both forearms and wide starry sleeves cozily on top of the desktop taskbar",
+      "keywords": "lean taskbar half 趴 任务栏 半身",
+      "partVisibility": {
+        "arm_R": false,
+        "arm_R_tea": false,
+        "arm_R_think": false,
+        "arm_L": false,
+        "arm_L_read": false,
+        "arms_lean": true,
+        "arms_error": false,
+        "tea_steam": false
+      },
+      "params": {
+        "ParamAngleX": 0,
+        "ParamAngleY": -4,
+        "ParamAngleZ": 4,
+        "ParamEyeLOpen": 0.94,
+        "ParamEyeROpen": 0.94,
+        "ParamMouthForm": 0.42,
+        "ParamCheek": 0.28
+      }
+    }
+  ],
+  "transform": {
+    "target": "gemini-tea",
+    "icon": "☕",
+    "label": {
+      "zh-CN": "坐下喝茶",
+      "zh-TW": "坐下喝茶",
+      "en": "Sit & Drink Tea",
+      "ja": "座ってお茶",
+      "ko": "앉아서 차 마시기"
+    },
+    "keywords": "tea sit drink 坐下 喝茶 休息",
+    "accent": "#A88CFF",
+    "flashColor": "#D4C6FF"
+  },
+  "license": "Original user character artwork (non-commercial; rights remain with the original artwork owner)",
+  "i18n": {
+    "zh-CN": {
+      "name": "Gemini 星辉猫娘 (正面A-Pose)",
+      "studioTitle": "Gemini 星辉猫娘 Studio",
+      "tagline": "NB3 原生透明 · 56 件",
+      "featureHint": "正面 A-Pose 异瞳星辉猫娘：独立腰带飘带、有机猫耳、猫尾三段摆动、果冻异瞳与 AIUEO 口型",
+      "keywords": "Gemini 星辉猫娘 gemini front A-pose 异瞳 猫耳 猫尾 Live2D NB3"
+    },
+    "zh-TW": {
+      "name": "Gemini 星輝貓娘 (正面A-Pose)",
+      "studioTitle": "Gemini 星輝貓娘 Studio",
+      "tagline": "NB3 原生透明 · 56 件",
+      "featureHint": "正面 A-Pose 異瞳星輝貓娘：獨立腰帶飄帶、有機貓耳、貓尾三段擺動、果凍異瞳與 AIUEO 口型",
+      "keywords": "Gemini 星輝貓娘 gemini front A-pose 異瞳 貓耳 貓尾 Live2D NB3"
+    },
+    "en": {
+      "name": "Gemini Starlit Catgirl (Front)",
+      "studioTitle": "Gemini Starlit Catgirl Studio",
+      "tagline": "NB3 Native RGBA · 56 Parts",
+      "featureHint": "Symmetrical A-pose heterochromia catgirl with independent waist ribbons, organic cat ears, tail physics, jelly eyes and AIUEO lip-sync",
+      "keywords": "Gemini Starlit Catgirl front A-pose heterochromia cat ears tail Live2D NB3"
+    },
+    "ja": {
+      "name": "Gemini 星輝猫娘 (正面)",
+      "studioTitle": "Gemini 星輝猫娘 Studio",
+      "tagline": "NB3 ネイティブ透過 · 56パーツ",
+      "featureHint": "正面Aポーズのオッドアイ猫娘：独立リボン・猫耳・尻尾物理・ぷるぷる目・AIUEOリップシンク対応",
+      "keywords": "Gemini 星輝猫娘 正面 オッドアイ 猫耳 尻尾 Live2D NB3"
+    },
+    "ko": {
+      "name": "Gemini 별빛 고양이 소녀 (정면)",
+      "studioTitle": "Gemini 별빛 고양이 소녀 Studio",
+      "tagline": "NB3 네이티브 투명 · 56파츠",
+      "featureHint": "정면 A포즈 오드아이 고양이 소녀: 독립 허리 리본, 고양이 귀, 꼬리 물리, 젤리 눈 및 AIUEO 립싱크 지원",
+      "keywords": "Gemini 별빛 고양이 소녀 정면 오드아이 고양이귀 꼬리 Live2D NB3"
+    }
+  }
+}

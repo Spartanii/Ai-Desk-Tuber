@@ -1,0 +1,13 @@
+{
+  "name": "语核酱 Studio",
+  "short_name": "语核酱",
+  "description": "Zero-SDK WebGL2 Live2D studio with Physics3, local ARKit 52 face tracking, and Nano Banana 3 character packs",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2557d6"
+}

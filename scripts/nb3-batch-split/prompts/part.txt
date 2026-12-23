@@ -1,0 +1,7 @@
+Decompose this anime character crop into 2 separate full-canvas registered layers for Live2D rigging. Keep both layers at the exact original position, scale, line art and colors. Do not crop, zoom, resize, rotate or recenter anything.
+
+Layer 0: the input crop with ONLY the target part removed, cleanly continuing the underlying skin, hair, clothing or background behind it.
+Layer 1: ONLY the target part on a fully transparent RGBA background, with clean antialiased edges, no white halo, no checkerboard, and nothing from other parts.
+
+Target part: {part_id}
+Instruction: {instruction}
