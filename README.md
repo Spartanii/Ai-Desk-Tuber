@@ -1,3 +1,11 @@
+# Ai-Desk-Tuber
+
+一个可以监控AI用量的桌面制片人
+
+> 以下为桌面宠物底座的 LangCore Live2D Studio 完整文档、构建说明与授权信息。
+
+---
+
 > [!WARNING]
 > **安全警示：警惕冒充官方的 Windows 安装包。** 第三方发布的 `LangCore-Live2D-Studio-x64.7z` 及其中的 `LangCore-Live2D-Studio-x64.exe` 不是本项目发布的，疑似含有恶意软件。请勿下载或运行。
 >
