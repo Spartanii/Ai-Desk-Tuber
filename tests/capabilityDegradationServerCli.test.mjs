@@ -422,6 +422,7 @@ test('electron/pet-main.cjs degrades cleanly without Tray or window capabilities
     const contents = Object.assign(new EventEmitter(), {
       isDestroyed: () => false,
       getURL: () => currentUrl,
+      mainFrame: { parent: null, get url() { return currentUrl; } },
       setWindowOpenHandler() {},
       setBackgroundThrottling() {},
       getBackgroundThrottling: () => true,
@@ -567,7 +568,8 @@ test('electron/pet-main.cjs degrades cleanly without Tray or window capabilities
       setUrl: (url) => { currentUrl = url; },
       emitApp: (event, ...args) => appEvents.emit(event, ...args),
       hasActiveTimer: () => scheduledTimers.some((t) => !t.cleared),
-      invoke: (name) => invokeHandlers.get(name)?.({ sender: contents }),
+      invoke: (name) =>
+        invokeHandlers.get(name)?.({ sender: contents, senderFrame: contents.mainFrame }),
       fireNextTimer() {
         const next = scheduledTimers.find((t) => !t.cleared);
         if (!next) return null;

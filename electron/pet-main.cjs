@@ -22,6 +22,11 @@ const {
 } = require('./petInput.cjs');
 const { applyPetBackgroundThrottling } = require('./petThrottling.cjs');
 const { createAiMonitorService } = require('./aiMonitor.cjs');
+const {
+  toLoopbackHttpOrigin,
+  isExactAllowedOrigin,
+  isAuthorizedRendererEvent,
+} = require('./petSecurity.cjs');
 
 let platformInput = null;
 let win32Api = null;
@@ -87,6 +92,8 @@ function getArgValue(prefix, fallback = '') {
 
 const TARGET_URL = getArgValue('--url=', 'http://127.0.0.1:5179/?mode=pet');
 const ALLOWED_ORIGIN = getArgValue('--origin=', 'http://127.0.0.1:5179');
+const ALLOWED_APP_ORIGIN =
+  toLoopbackHttpOrigin(ALLOWED_ORIGIN) || toLoopbackHttpOrigin(TARGET_URL) || '';
 const INITIAL_CHARACTER = getArgValue('--character=', 'langcore');
 const ENV_PROJECT_DIR =
   process.env && typeof process.env.PET_PROJECT_DIR === 'string' ? process.env.PET_PROJECT_DIR : '';
@@ -100,21 +107,6 @@ const RELOAD_BACKOFF_BASE_MS = 1000;
 const RELOAD_BACKOFF_MAX_MS = 15000;
 const loggedWarnings = new Set();
 let captureProtectionDisabled = false;
-
-function getLocalMonitorOrigin(urlString) {
-  try {
-    const parsed = new URL(urlString);
-    if (
-      (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
-      (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1' || parsed.hostname === '::1')
-    ) {
-      return parsed.origin;
-    }
-  } catch {
-    // Ignore malformed origins.
-  }
-  return '';
-}
 
 function warnLog(message) {
   if (typeof process !== 'undefined' && process.stderr && typeof process.stderr.write === 'function') {
@@ -1081,6 +1073,11 @@ function buildPetContextMenu() {
                   label: '重置所有周用量水位',
                   click: () => aiMonitor.resetAllWindows('weekly'),
                 },
+                { type: 'separator' },
+                {
+                  label: '🔑 轮换本地监控令牌（需更新油猴脚本）',
+                  click: () => rotateLocalMonitorToken(),
+                },
               ],
             },
             {
@@ -1332,27 +1329,24 @@ function setupTray() {
   }
 }
 
-function isAllowedLocalOrigin(urlString) {
-  if (!urlString) return false;
-  try {
-    const parsed = new URL(urlString);
-    const allowed = new URL(ALLOWED_ORIGIN);
-    if (parsed.origin === allowed.origin) return true;
-    return (
-      parsed.hostname === 'localhost' ||
-      parsed.hostname === '127.0.0.1' ||
-      parsed.hostname === '::1'
-    );
-  } catch {
-    return false;
-  }
+function isAllowedAppOrigin(urlString) {
+  return isExactAllowedOrigin(urlString, ALLOWED_APP_ORIGIN);
+}
+
+function isTrustedAppContents(webContents) {
+  if (!webContents) return false;
+  return Boolean(
+    (win && !win.isDestroyed() && webContents === win.webContents) ||
+      (radialWin && !radialWin.isDestroyed() && webContents === radialWin.webContents)
+  );
 }
 
 function setupMediaPermissions() {
-  session.defaultSession.setPermissionCheckHandler((_wc, permission, requestingOrigin) => {
+  session.defaultSession.setPermissionCheckHandler((wc, permission, requestingOrigin) => {
     if (
       (permission === 'media' || permission === 'mediaKeySystem') &&
-      isAllowedLocalOrigin(requestingOrigin)
+      isTrustedAppContents(wc) &&
+      isAllowedAppOrigin(requestingOrigin)
     ) {
       return true;
     }
@@ -1363,7 +1357,8 @@ function setupMediaPermissions() {
     const url = wc ? wc.getURL() : '';
     if (
       (permission === 'media' || permission === 'audioCapture' || permission === 'videoCapture') &&
-      isAllowedLocalOrigin(url)
+      isTrustedAppContents(wc) &&
+      isAllowedAppOrigin(url)
     ) {
       callback(true);
       return;
@@ -1373,12 +1368,18 @@ function setupMediaPermissions() {
 }
 
 function isPetSender(event) {
-  return Boolean(win && !win.isDestroyed() && event && event.sender === win.webContents);
+  return Boolean(
+    win &&
+      !win.isDestroyed() &&
+      isAuthorizedRendererEvent(event, win.webContents, ALLOWED_APP_ORIGIN)
+  );
 }
 
 function isRadialSender(event) {
   return Boolean(
-    radialWin && !radialWin.isDestroyed() && event && event.sender === radialWin.webContents
+    radialWin &&
+      !radialWin.isDestroyed() &&
+      isAuthorizedRendererEvent(event, radialWin.webContents, ALLOWED_APP_ORIGIN)
   );
 }
 
@@ -1410,6 +1411,22 @@ function closeRadialOverlay() {
     applyPetBackgroundThrottling(radialWin, false);
     radialWin.hide();
   }
+}
+
+function rotateLocalMonitorToken() {
+  const ok = Boolean(
+    aiMonitor &&
+      typeof aiMonitor.rotateToken === 'function' &&
+      aiMonitor.rotateToken()
+  );
+  sendMainAction({
+    type: 'pet-toast',
+    text: ok
+      ? '本地监控令牌已轮换；请更新油猴脚本的 API_TOKEN'
+      : '令牌轮换失败：无法写入本地令牌文件',
+  });
+  rebuildTrayMenu();
+  return ok;
 }
 
 function executeRadialMenuAction(actionId) {
@@ -1457,6 +1474,9 @@ function executeRadialMenuAction(actionId) {
         aiMonitor.refreshAllQuotas();
         sendMainAction({ type: 'pet-toast', text: '正在刷新全部模型配额…' });
       }
+      break;
+    case 'ai:rotate-token':
+      rotateLocalMonitorToken();
       break;
     case 'ai:reset-5h':
       if (aiMonitor) {
@@ -1660,7 +1680,10 @@ function createRadialOverlayWindow() {
 
   radialWin.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   radialWin.webContents.on('will-navigate', (event, url) => {
-    if (!isAllowedLocalOrigin(url)) event.preventDefault();
+    if (!isAllowedAppOrigin(url)) event.preventDefault();
+  });
+  radialWin.webContents.on('will-redirect', (event, url) => {
+    if (!isAllowedAppOrigin(url)) event.preventDefault();
   });
   radialWin.on('closed', () => {
     stopRadialPolling();
@@ -2188,9 +2211,12 @@ function createPetWindow() {
 
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event, url) => {
-    if (!isAllowedLocalOrigin(url)) {
+    if (!isAllowedAppOrigin(url)) {
       event.preventDefault();
     }
+  });
+  win.webContents.on('will-redirect', (event, url) => {
+    if (!isAllowedAppOrigin(url)) event.preventDefault();
   });
   win.webContents.on('did-start-loading', () => {
     mainFrameLoadFailed = false;
@@ -2264,9 +2290,7 @@ const readyChain = app.whenReady().then(() => {
   loadPetPrefs();
   aiMonitor = createAiMonitorService({
     storageDir: app.getPath('userData'),
-    allowedOrigins: Array.from(
-      new Set([getLocalMonitorOrigin(TARGET_URL), getLocalMonitorOrigin(ALLOWED_ORIGIN)].filter(Boolean))
-    ),
+    allowedOrigins: ALLOWED_APP_ORIGIN ? [ALLOWED_APP_ORIGIN] : [],
     secretStore: {
       isAvailable: () => {
         try {

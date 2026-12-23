@@ -9,6 +9,7 @@
    新版接口要求令牌：桌宠启动后，打开 %USERPROFILE%\.gemini-desk-pet\ai-monitor-token 复制整行令牌，
    替换脚本顶部 const API_TOKEN = ''; 中的空字符串。已有旧脚本请重新复制新版脚本后再填写。
    CLI hooks 会自动读取同一令牌文件；若曾用旧版脚本，请将令牌填入后再刷新 AI 网页。
+   如需轮换令牌：在托盘或右键轮盘菜单点击「轮换本地监控令牌」，再复制新令牌替换 API_TOKEN（旧令牌立即失效）。
 
 3. 校验并热更新打包（在 PowerShell 中执行）：
    cd D:\AIDeskTuber\langcore-live2d-studio

@@ -190,6 +190,26 @@ test('local AI monitor requires the token, removes wildcard CORS, and guards sta
   assert.equal(wrongContentType.status, 415);
 });
 
+test('manual token rotation invalidates the old token and the new file value is accepted', async (t) => {
+  const { service, port, tokenPath, token } = await startService(t);
+  assert.equal(
+    (await request(port, { headers: { 'X-Pet-Monitor-Token': token } })).status,
+    200
+  );
+
+  assert.equal(service.rotateToken(), true);
+  const nextToken = fs.readFileSync(tokenPath, 'utf8').trim();
+  assert.match(nextToken, /^[a-f0-9]{64}$/);
+  assert.notEqual(nextToken, token);
+
+  const oldTokenStatus = await request(port, { headers: { 'X-Pet-Monitor-Token': token } });
+  assert.equal(oldTokenStatus.status, 401);
+  const newTokenStatus = await request(port, { headers: { 'X-Pet-Monitor-Token': nextToken } });
+  assert.equal(newTokenStatus.status, 200);
+  assert.equal(newTokenStatus.json?.snapshot?.enabled, true);
+  assert.equal(fs.readdirSync(path.dirname(tokenPath)).some((name) => name.endsWith('.tmp')), false);
+});
+
 test('DeepSeek keys migrate to injected OS encryption, reload without plaintext, and can be cleared', (t) => {
   const dir = tempDir(t);
   const tokenPath = path.join(dir, 'ai-monitor-token');

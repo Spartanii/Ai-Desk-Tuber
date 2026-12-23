@@ -97,6 +97,36 @@ function monitorTokensEqual(supplied, expected) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+/**
+ * Replaces the shared token atomically. Existing hooks pick up the new value on
+ * their next invocation; the Tampermonkey reporter needs the new value pasted.
+ */
+function rotateMonitorToken(tokenPath = resolveAiMonitorTokenPath(), warnLog) {
+  const token = crypto.randomBytes(32).toString('hex');
+  const tmpPath = `${tokenPath}.${process.pid}.${Date.now()}.${crypto.randomBytes(4).toString('hex')}.tmp`;
+  try {
+    fs.mkdirSync(path.dirname(tokenPath), { recursive: true, mode: 0o700 });
+    fs.writeFileSync(tmpPath, `${token}\n`, { encoding: 'utf8', mode: 0o600, flag: 'wx' });
+    fs.renameSync(tmpPath, tokenPath);
+    try {
+      fs.chmodSync(tokenPath, 0o600);
+    } catch {
+      // Best effort on Windows.
+    }
+    return token;
+  } catch (err) {
+    try {
+      fs.unlinkSync(tmpPath);
+    } catch {
+      // Ignore cleanup failures.
+    }
+    if (typeof warnLog === 'function') {
+      warnLog(`[ai-monitor] token rotation failed: ${err && err.message ? err.message : String(err)}\n`);
+    }
+    return '';
+  }
+}
+
 function normalizeAllowedOrigins(input) {
   const origins = new Set();
   if (!Array.isArray(input)) return origins;
@@ -589,7 +619,7 @@ function createAiMonitorService(options = {}) {
     Number.isInteger(requestedPort) && requestedPort >= 0 && requestedPort <= 65535
       ? requestedPort
       : DEFAULT_PORT;
-  const authToken = MONITOR_TOKEN_RE.test(String(suppliedToken || ''))
+  let authToken = MONITOR_TOKEN_RE.test(String(suppliedToken || ''))
     ? String(suppliedToken)
     : loadOrCreateMonitorToken(tokenPath, warnLog);
   const allowedOriginSet = normalizeAllowedOrigins(allowedOrigins);
@@ -1397,6 +1427,13 @@ function createAiMonitorService(options = {}) {
     refreshDeepSeekBalance,
     refreshAllQuotas,
     setDeepSeekConfig,
+    rotateToken() {
+      const nextToken = rotateMonitorToken(tokenPath, warnLog);
+      if (!nextToken) return false;
+      authToken = nextToken;
+      emitUpdate();
+      return true;
+    },
     setEnabled(next) {
       snapshot.enabled = Boolean(next);
       scheduleSave();
@@ -1462,5 +1499,6 @@ module.exports = {
   createAiMonitorService,
   resolveAiMonitorTokenPath,
   loadOrCreateMonitorToken,
+  rotateMonitorToken,
   monitorTokensEqual,
 };

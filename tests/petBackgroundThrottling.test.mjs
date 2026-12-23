@@ -16,6 +16,7 @@ function petWindow() {
   let win, api, throttled;
   const contents = Object.assign(new EventEmitter(), {
     isDestroyed: () => false,
+    mainFrame: { parent: null, url: 'http://127.0.0.1:5179/?mode=pet' },
     setWindowOpenHandler() {},
     getBackgroundThrottling: () => throttled,
     setBackgroundThrottling(value) {
@@ -24,7 +25,8 @@ function petWindow() {
     },
     send: (channel, data) => ipcRenderer.emit(channel, {}, data),
   });
-  ipcRenderer.send = (channel, ...args) => ipcMain.emit(channel, { sender: contents }, ...args);
+  ipcRenderer.send = (channel, ...args) =>
+    ipcMain.emit(channel, { sender: contents, senderFrame: contents.mainFrame }, ...args);
 
   class BrowserWindow extends EventEmitter {
     constructor({ webPreferences }) {

@@ -193,6 +193,15 @@ function buildRadialMenuTree(ctx) {
       disabled: !aiMonitor,
     },
     {
+      id: 'ai:rotate-token',
+      label: '轮换本地监控令牌',
+      shortLabel: '轮换令牌',
+      icon: '🔐',
+      accent: '#FB7185',
+      kind: 'action',
+      disabled: !aiMonitor,
+    },
+    {
       id: 'submenu:ai-test',
       label: demoTourActive ? '测试状态 (轮播中)' : '测试状态与动作',
       shortLabel: '测试状态',

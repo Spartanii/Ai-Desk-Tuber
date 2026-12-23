@@ -119,6 +119,7 @@ test('radial AI sector reflects live monitor flags and frees submenu actions onl
   const unavailableAi = node(buildTree(), 'cat:ai').children;
   assert.equal(unavailableAi.find((item) => item.id === 'ai:toggle-enabled').disabled, true);
   assert.equal(unavailableAi.find((item) => item.id === 'ai:refresh-quotas').disabled, true);
+  assert.equal(unavailableAi.find((item) => item.id === 'ai:rotate-token').disabled, true);
 
   const snapshot = { enabled: false, bottlesVisible: true };
   const aiMonitor = { getSnapshot: () => snapshot };
@@ -126,6 +127,8 @@ test('radial AI sector reflects live monitor flags and frees submenu actions onl
   assert.equal(wiredAi.find((item) => item.id === 'ai:toggle-enabled').checked, false);
   assert.equal(wiredAi.find((item) => item.id === 'ai:toggle-bottles').checked, true);
   assert.equal(wiredAi.find((item) => item.id === 'ai:refresh-quotas').disabled, false);
+  assert.equal(wiredAi.find((item) => item.id === 'ai:rotate-token').disabled, false);
+  assert.match(wiredAi.find((item) => item.id === 'ai:rotate-token').shortLabel, /轮换/);
   assert.equal(wiredAi.find((item) => item.id === 'submenu:ai-test').children.length, 9);
   assert.equal(wiredAi.find((item) => item.id === 'submenu:ai-reset').children.length, 2);
 
@@ -153,4 +156,11 @@ test('radial window and guard sectors mirror conditional capabilities and prefer
   assert.ok(capture);
   assert.equal(capture.checked, true);
   assert.equal(node(buildTree({ trayState: { webcamActive: true } }), 'cat:media').children.find((item) => item.id === 'media:calibrate').disabled, false);
+});
+
+test('radial dispatch wires manual token rotation to the main-process handler', async () => {
+  const fs = await import('node:fs');
+  const source = fs.readFileSync(new URL('../electron/pet-main.cjs', import.meta.url), 'utf8');
+  assert.match(source, /case 'ai:rotate-token':\s*rotateLocalMonitorToken\(\);/);
+  assert.match(source, /function rotateLocalMonitorToken\(\)/);
 });
