@@ -63,7 +63,7 @@ jobs:
           VITE_SHOW_DAFEIYU: ${{ github.event.inputs.show_dafeiyu == 'true' && 'true' || vars.VITE_SHOW_DAFEIYU }}
 
       - name: Cache lossless WebP assets
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .cache/optimize-dist-webp
           key: opt-webp-v1-z8-${{ hashFiles('public/model/parts/*.png', 'public/characters/*/parts/*.png') }}
@@ -71,7 +71,7 @@ jobs:
             opt-webp-v1-z8-
 
       - name: Cache prebuilt libwebp binaries
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .cache/libwebp
           key: libwebp-1.6.0-linux-x86-64-1c5ffab71efe
